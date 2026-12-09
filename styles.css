@@ -405,7 +405,7 @@ body { background: var(--bg-image) center / cover fixed no-repeat, var(--bg); }
   .menu-panel { right: 1rem; }
   /* ===== Chữ "Hết giờ!" to hơn ===== */
 .timer-msg.is-done {
-  font-size: clamp(1.75rem, 5vw, 4.5rem);
+    font-size: clamp(3rem, 9vw, 6rem);
   font-weight: 500;
   color: inherit;
   animation: done-pop 0.5s ease;
