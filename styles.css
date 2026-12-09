@@ -402,12 +402,17 @@ body { background: var(--bg-image) center / cover fixed no-repeat, var(--bg); }
 @media (max-width: 640px) {
   .top-actions { right: 1rem; }
   .menu-panel { right: 1rem; }
-  /* ===== Chữ "Hết giờ!" to hơn ===== */
+}
+
+/* ===== Chữ "Hết giờ!" to gấp đôi ===== */
 .timer-msg.is-done {
-    font-size: clamp(3rem, 9vw, 6rem);
-  ...
+  font-size: clamp(6rem, 18vw, 12rem);
+  line-height: 1.1;
+  font-weight: 500;
+  color: inherit;
+  animation: done-pop 0.5s ease;
 }
 @keyframes done-pop {
-  ...
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
 }
-}       
