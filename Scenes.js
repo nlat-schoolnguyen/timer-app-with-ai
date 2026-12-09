@@ -2,7 +2,7 @@
 
 const SCENES = [
     { id: "meadow", name: "đồng cỏ",      bg: null,      fx: "none" },       // null = dùng ảnh background.jpg
-  { id: "rain",   name: "mưa café",      bg: "#3E4C59", fx: "rain" },
+  { id: "rain",   name: "mưa",      bg: "#3E4C59", fx: "rain" },
   { id: "stars",  name: "đêm sao",       bg: "#2B2A4C", fx: "stars" },
   { id: "forest", name: "rừng đom đóm",  bg: "#23402B", fx: "fireflies" }
 ];
