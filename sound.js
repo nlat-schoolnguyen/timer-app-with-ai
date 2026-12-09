@@ -13,19 +13,35 @@ function getAudioCtx() {
 // Trình duyệt chỉ cho phát tiếng sau khi người dùng bấm, timer.js gọi hàm này khi bấm Start
 function unlockAudio() { getAudioCtx(); }
 
-// --- Chuông báo hết giờ ---
+// --- Chuông báo hết giờ: tiếng chuông ngân, rung 3 lần ---
 function playAlarm() {
   const ctx = getAudioCtx();
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-  gain.gain.setValueAtTime(0.3, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.5);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start();
-  osc.stop(ctx.currentTime + 1.5);
+  const BELL_PARTIALS = [            // [tỉ lệ tần số, độ to] -> tạo âm sắc "kim loại" của chuông
+    [1, 1], [2.76, 0.5], [5.4, 0.25], [8.93, 0.12]
+  ];
+  const BASE_FREQ = 880;             // cao độ chuông (Hz), tăng lên = chuông the thé hơn
+  const RINGS = 3;                   // số lần rung chuông
+  const GAP = 1.4;                   // giây giữa 2 lần rung
+  const DECAY = 2.2;                 // giây chuông ngân
+  const VOLUME = 0.5;                // âm lượng (0 -> 1)
+
+  for (let r = 0; r < RINGS; r++) {
+    const t0 = ctx.currentTime + r * GAP;
+    BELL_PARTIALS.forEach(([ratio, level]) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = BASE_FREQ * ratio;
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(VOLUME * level, t0 + 0.01);            // gõ chuông
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + DECAY / Math.sqrt(ratio)); // ngân dần
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + DECAY + 0.1);
+    });
+  }
+}
 }
 
 // --- Bộ trộn âm thanh môi trường (tạo bằng tiếng ồn trắng + bộ lọc) ---
