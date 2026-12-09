@@ -47,7 +47,6 @@ function playAlarm() {
     });
   }
 }
-}
 
 // --- Bộ trộn âm thanh môi trường (tạo bằng tiếng ồn trắng + bộ lọc) ---
 const FILTERS = {
