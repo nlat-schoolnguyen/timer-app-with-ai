@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap");
-
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Patrick+Hand&display=swap");
 :root {
   --bg: #B4D7CD;           
   --surface: #ffffff;       /* thẻ / khung trắng */
@@ -10,9 +9,9 @@
   --disabled-bg: #d1d5db;   /* nút bị vô hiệu */
   --overlay: rgba(0, 0, 0, 0.4);
 
-  --font-sans: "Apercu", "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Apercu Mono", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-hand: "Caveat", "Segoe Print", cursive;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-hand: "Patrick Hand", "Segoe Print", cursive;
 
   --border: 2px solid var(--ink);
   --radius-sm: 4px;
