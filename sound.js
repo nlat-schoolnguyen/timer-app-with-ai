@@ -1,7 +1,12 @@
 // ===== Âm thanh: chuông báo hết giờ, bộ trộn âm môi trường, radio lofi =====
 
-// Đổi đường dẫn này nếu radio không phát được
-const LOFI_STREAM_URL = "https://stream.zeno.fm/f3wvbbqmdg8uv";
+// Danh sách radio: thử lần lượt, radio nào không có tiếng sau 8 giây thì tự chuyển sang radio kế tiếp
+const LOFI_STREAMS = [
+  "https://stream.zeno.fm/f3wvbbqmdg8uv",
+  "https://stream.laut.fm/lofi",
+  "https://ice1.somafm.com/groovesalad-128-mp3",
+  "https://ice2.somafm.com/groovesalad-128-mp3"
+];
 
 // Dùng chung 1 AudioContext cho cả chuông và bộ trộn
 let audioCtx = null;
