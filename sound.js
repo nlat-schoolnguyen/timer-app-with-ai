@@ -90,26 +90,61 @@ document.querySelectorAll("#ambientMixer input").forEach(input => {
   });
 });
 
-// --- Radio lofi ---
+// --- Radio lofi (có radio dự phòng) ---
 const lofiBtn = document.getElementById("lofiBtn");
 const lofiMsg = document.getElementById("lofiMsg");
 let lofiAudio = null;
+let lofiIndex = 0;        // đang thử radio thứ mấy trong LOFI_STREAMS
+let lofiOk = 0;           // radio phát được lần trước (lần sau thử radio này trước)
+let lofiTimer = null;     // hẹn giờ: quá 8 giây chưa có tiếng thì thử radio khác
+let lofiWanted = false;   // người dùng đang muốn nghe
+
+function stopLofi() {
+  lofiWanted = false;
+  clearTimeout(lofiTimer);
+  if (lofiAudio) {
+    lofiAudio.pause();
+    lofiAudio.removeAttribute("src");
+    lofiAudio.load();
+    lofiAudio = null;
+  }
+  lofiBtn.textContent = "▶ phát";
+}
+
+function tryLofi() {
+  if (!lofiWanted) return;
+  if (lofiIndex >= LOFI_STREAMS.length) {
+    stopLofi();
+    lofiMsg.textContent = "Không radio nào phát được. Kiểm tra mạng, hoặc đổi link trong sound.js.";
+    return;
+  }
+  lofiMsg.textContent = lofiIndex === lofiOk ? "Đang kết nối..." : "Đang thử radio dự phòng...";
+  const audio = new Audio();
+  lofiAudio = audio;
+
+  const next = () => {                       // radio này hỏng -> thử radio kế tiếp
+    if (lofiAudio !== audio) return;
+    clearTimeout(lofiTimer);
+    audio.pause();
+    lofiIndex++;
+    tryLofi();
+  };
+  audio.addEventListener("playing", () => {  // đã có tiếng
+    clearTimeout(lofiTimer);
+    lofiOk = lofiIndex;
+    lofiMsg.textContent = "";
+  });
+  audio.addEventListener("error", next);
+  lofiTimer = setTimeout(next, 8000);
+
+  audio.src = LOFI_STREAMS[lofiIndex];
+  audio.play().catch(next);
+}
 
 lofiBtn.addEventListener("click", () => {
-  if (!lofiAudio) {
-    lofiAudio = new Audio(LOFI_STREAM_URL);
-    lofiAudio.addEventListener("error", () => {
-      lofiMsg.textContent = "Không phát được radio, đường dẫn có thể đã hỏng.";
-      lofiBtn.textContent = "▶ phát";
-    });
-  }
-  if (lofiAudio.paused) {
-    lofiMsg.textContent = "";
-    lofiAudio.play()
-      .then(() => { lofiBtn.textContent = "❚❚ dừng"; })
-      .catch(() => { lofiMsg.textContent = "Không phát được radio."; });
-  } else {
-    lofiAudio.pause();
-    lofiBtn.textContent = "▶ phát";
-  }
+  if (lofiWanted) { stopLofi(); lofiMsg.textContent = ""; return; }
+  lofiWanted = true;
+  lofiIndex = lofiOk;
+  lofiBtn.textContent = "❚❚ dừng";
+  tryLofi();
 });
