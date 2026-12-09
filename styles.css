@@ -406,7 +406,7 @@ body { background: var(--bg-image) center / cover fixed no-repeat, var(--bg); }
 
 /* ===== Chữ "Hết giờ!" to gấp đôi ===== */
 .timer-msg.is-done {
-  font-size: clamp(6rem, 18vw, 12rem);
+  font-size: clamp(60rem, 180vw, 120rem);
   line-height: 1.1;
   font-weight: 500;
   color: inherit;
