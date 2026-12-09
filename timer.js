@@ -42,6 +42,7 @@ function stopTimer() {
   pauseBtn.disabled = true;
   pauseBtn.textContent = "Dừng";
   setTitle("");
+   msg.classList.remove("is-done");
 }
  
 function tick() {
@@ -50,12 +51,14 @@ function tick() {
   setTitle(format(left));
   if (left <= 0) {
     stopTimer();
-    msg.textContent = "Hết giờ!";
+        msg.textContent = "Hết giờ!";
+    msg.classList.add("is-done");
     if (typeof playAlarm === "function") playAlarm();   // THÊM: chuông báo
   }
 }
  
 startBtn.addEventListener("click", () => {
+   msg.classList.remove("is-done");
   const total = parse(timeInput.value);
   if (!total) { msg.textContent = "Nhập theo dạng hh:mm:ss, ví dụ 00:25:00."; return; }
   msg.textContent = "";
